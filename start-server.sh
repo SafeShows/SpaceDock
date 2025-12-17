@@ -37,13 +37,13 @@ docker compose -f "${COMPOSE_FILE}" build
 docker compose -f "${COMPOSE_FILE}" up -d db
 
 # stop existing backend
-docker compose -f "${COMPOSE_FILE}" stop backend
+docker compose -f "${COMPOSE_FILE}" stop app
 
 # wait for it to accept connections, then create/migrate db schema
 source .env
 docker compose -f "${COMPOSE_FILE}" run --rm --no-deps \
 -e CONNECTION_STRING="${CONNECTION_STRING}" \
-backend bash -c '''
+app bash -c '''
 set -e
 spacedock database wait &&
 spacedock database initialize &&

@@ -17,11 +17,11 @@ services:
     networks:
       - spacedock-net
 
-  backend:
-    image: spacedock_backend_prod
+  app:
+    image: spacedock_app_prod
     build:
       context: ./
-      target: backend-prod
+      target: app-prod
     user: spacedock
     restart: always
     environment:
@@ -34,7 +34,7 @@ services:
       --master
       --processes=16
       --enable-threads
-      --http=0.0.0.0:9999
+      --http=0.0.0.0:80
       --vacuum
       --die-on-term
       --lazy-apps
@@ -43,6 +43,8 @@ services:
     links:
       - db
       - celery
+    ports:
+      - 80:80
     networks:
       - spacedock-net
 
@@ -62,17 +64,6 @@ services:
       -B
     links:
       - redis
-    networks:
-      - spacedock-net
-
-  frontend:
-    image: spacedock_frontend
-    build: frontend
-    restart: always
-    ports:
-      - 80:80
-    links:
-      - backend
     networks:
       - spacedock-net
 

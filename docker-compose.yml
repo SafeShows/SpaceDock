@@ -30,11 +30,11 @@ services:
     networks:
       - spacedock-net
 
-  backend:
-    image: spacedock_backend
+  app:
+    image: spacedock_app
     build:
       context: ./
-      target: backend-dev
+      target: app-dev
     user: spacedock
     environment:
       - FLASK_APP=KerbalStuff.app:app
@@ -47,7 +47,7 @@ services:
     command: >
       python3 -W default -m flask run
     ports:
-      - 9999:9999
+      - 5080:9999
     volumes:
       - ./:/opt/spacedock
     links:
@@ -73,19 +73,6 @@ services:
       -B
     links:
       - redis
-    networks:
-      - spacedock-net
-
-  frontend:
-    image: spacedock_frontend
-    build: frontend
-    ports:
-      - 5080:80
-      - 5443:443
-    links:
-      - backend
-    volumes:
-      - ./storage:/var/www/storage
     networks:
       - spacedock-net
 
